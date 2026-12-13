@@ -1,0 +1,51 @@
+\section{INTRODUCCIÓN}
+\sangria{} El siguiente informe detalla la propuesta presentada para el anteproyecto. El mismo se basa en una evolución del trabajo práctico $n^o 3$, mejorando al mismo para extender funcionalidades y aplicar un comportamiento nuevo. por lo que la opción de desarrollo es la ''B'': implementación en kit CPLD. 
+% \subsection{Lista de mejoras propuestas}
+% \begin{itemize}[nosep]
+% 	\item Para el TP3, ha quedo sin uso uno de los botones del CPLD, siendo el $P40$ en nuestra descripción:
+% 	\imagen[]{14cm}{./imagenes/cpld.png}
+% \end{itemize}
+% \begin{center}
+% \begin{tabular}{|c|c|l|}
+% \hline
+% \textbf{Señal Verilog} & \textbf{Pin CPLD} & \textbf{Descripción del Periférico} \\ \hline
+% \texttt{clk} & P6 & Señal de reloj (Frecuencia Variable) \\ \hline
+% \texttt{reset} & P42 & Switch para reinicio del sistema \\ \hline
+% \texttt{P1, P2, P3} & P37, P38, P39 & Switches para selección de piso \\ \hline
+% \texttt{fc1, fc2, fc3} & P34, P35, P36 & Switches para finales de carrera \\ \hline
+% % \texttt{fc3} & P37 & Switch (Simulación de final de carrera superior) \\ \hline
+% \texttt{S} & P14 & LED indicador de estado del motor \\ \hline
+% \texttt{en} & P28 & Habilitador del Display (Transistor) \\ \hline
+% \texttt{D[6:0]} & P18 - P26 & Segmentos del Display 7-Segmentos (a-g) \\ \hline
+% \end{tabular}
+% \end{center}
+% \imagen[Layout CPLD]{12cm,angle=0}{./imagenes/manualCPLD.png-000.png}
+
+% \sangria{} Nuestra propuesta de mejora consiste en:
+% \begin{enumerate}[nosep]
+% 	\item Extender el código para aprovechar la totalidad de los display del CPLD, haciendo más ''verboso'' los estados. Siendo los mismos:
+% 	\begin{center}
+% 		\begin{tabular}{|c|c|c|}
+% \hline
+% \rowcolor[HTML]{ECF4FF} 
+% \textbf{ACCIÓN} & \textbf{SALIDA ANTES}                                                                           & \textbf{SALIDA AHORA}                                                                          \\ \hline
+% fc1             & Display = 1                                                                                     & Display = ''Piso 1''                                                                           \\
+% fc2             & Display = 2                                                                                     & Display = ''Piso 2''                                                                           \\
+% fc3             & Display = 3                                                                                     & Display = ''Piso 3''                                                                           \\
+% P1, P2, P3      & Display no muestra nada                                                                         & Display = ''Subiendo / bajando''                                                               \\
+% RESET           & \begin{tabular}[c]{@{}c@{}}Vuelve a piso 1 instantáneamente y el \\ display pone 1\end{tabular} & \begin{tabular}[c]{@{}c@{}}Display = ''reset'' y espera a \\ que se llame un piso\end{tabular} \\ \hline
+% 		\end{tabular}
+% 	\end{center}
+
+% \item Usar el interruptor restante como entrada para una señal. La misma se usará como fuente para deducir varios errores. Un $1$ de esta señal significa la llegada de un error y según su duración:
+% 	\begin{center}
+% 		\begin{tabular}{|c|c|}
+% 		\hline
+% 		\rowcolor[HTML]{FFCCC9} 
+% 		\textbf{DURACIÓN {[}s{]}} & \textbf{SIGNIFICADO} \\ \hline
+% 		1                         & Puertas mal cerradas \\
+% 		3                         & Exceso de peso       \\
+% 		5                         & Fallos en el motor   \\ \hline
+% 		\end{tabular}
+% 	\end{center}
+% \end{enumerate}

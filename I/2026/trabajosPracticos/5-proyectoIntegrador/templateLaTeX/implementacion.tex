@@ -1,0 +1,439 @@
+\section{IMPLEMENTACIÓN}
+\subsection{Rediseño de la máquina de estados finita}
+\subsubsection{Diseño TP3}
+\sangria{} Para el TP3 la FSM fue diseñada bajo la arquitectura de Máquina de Mealy con siete estados lógicos codificados en un registro de tres bits. 
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt
+\begin{center}
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,432); %set diagram left start at 0, and has height of 432
+
+%Shape: Circle [id:dp8422975507173965]
+\draw   (107,71) .. controls (107,57.19) and (118.19,46) .. (132,46) .. controls (145.81,46) and (157,57.19) .. (157,71) .. controls (157,84.81) and (145.81,96) .. (132,96) .. controls (118.19,96) and (107,84.81) .. (107,71) -- cycle ;
+%Flowchart: Connector [id:dp7678102365376042]
+\draw   (232.5,45) .. controls (232.5,31.19) and (244.03,20) .. (258.25,20) .. controls (272.47,20) and (284,31.19) .. (284,45) .. controls (284,58.81) and (272.47,70) .. (258.25,70) .. controls (244.03,70) and (232.5,58.81) .. (232.5,45) -- cycle ;
+%Shape: Circle [id:dp9236195072271722]
+\draw   (366,75) .. controls (366,61.19) and (377.19,50) .. (391,50) .. controls (404.81,50) and (416,61.19) .. (416,75) .. controls (416,88.81) and (404.81,100) .. (391,100) .. controls (377.19,100) and (366,88.81) .. (366,75) -- cycle ;
+%Shape: Circle [id:dp20177079502880357]
+\draw   (237.6,247) .. controls (237.6,233.19) and (248.79,222) .. (262.6,222) .. controls (276.41,222) and (287.6,233.19) .. (287.6,247) .. controls (287.6,260.81) and (276.41,272) .. (262.6,272) .. controls (248.79,272) and (237.6,260.81) .. (237.6,247) -- cycle ;
+%Shape: Circle [id:dp8972357128166435]
+\draw   (105.6,195) .. controls (105.6,181.19) and (116.79,170) .. (130.6,170) .. controls (144.41,170) and (155.6,181.19) .. (155.6,195) .. controls (155.6,208.81) and (144.41,220) .. (130.6,220) .. controls (116.79,220) and (105.6,208.81) .. (105.6,195) -- cycle ;
+%Shape: Circle [id:dp5547460354385172]
+\draw   (363.6,208) .. controls (363.6,194.19) and (374.79,183) .. (388.6,183) .. controls (402.41,183) and (413.6,194.19) .. (413.6,208) .. controls (413.6,221.81) and (402.41,233) .. (388.6,233) .. controls (374.79,233) and (363.6,221.81) .. (363.6,208) -- cycle ;
+%Curve Lines [id:da5115956921605481]
+\draw    (154.6,63) .. controls (164.99,17.63) and (206.49,26.32) .. (230.36,41.37) ;
+\draw [shift={(231.8,42.3)}, rotate = 213.47] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da7788845060307221]
+\draw    (281.7,33.25) .. controls (326.52,13.01) and (354.36,19.5) .. (370.95,57.49) ;
+\draw [shift={(371.7,59.25)}, rotate = 247.35] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da9753865787641531]
+\draw    (367.3,82.25) .. controls (331.48,60.36) and (223.49,104.55) .. (150.3,176.41) ;
+\draw [shift={(149.2,177.5)}, rotate = 315.28] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da7786642901677974]
+\draw    (156,78.9) .. controls (195.6,49.2) and (183.25,114.57) .. (235.4,152.75) ;
+\draw [shift={(237,153.9)}, rotate = 215.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Circle [id:dp3878777355879428]
+\draw   (235.8,162) .. controls (235.8,148.19) and (246.99,137) .. (260.8,137) .. controls (274.61,137) and (285.8,148.19) .. (285.8,162) .. controls (285.8,175.81) and (274.61,187) .. (260.8,187) .. controls (246.99,187) and (235.8,175.81) .. (235.8,162) -- cycle ;
+%Curve Lines [id:da8587692145450346]
+\draw    (373,90.9) .. controls (337.36,64.17) and (317.4,110.95) .. (283.05,146.82) ;
+\draw [shift={(282,147.9)}, rotate = 314.19] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da9730101438239867]
+\draw    (389.4,182.95) .. controls (390.29,171.12) and (420.78,147.43) .. (391.31,100.38) ;
+\draw [shift={(390.4,98.95)}, rotate = 57.14] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da841036905553302]
+\draw    (237.8,175.1) .. controls (214.16,182) and (219.63,201.5) .. (247.51,225.02) ;
+\draw [shift={(248.8,226.1)}, rotate = 219.61] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da4451319303070028]
+\draw    (286.6,253) .. controls (322.26,286.59) and (359.85,257.11) .. (387.54,232.23) ;
+\draw [shift={(388.8,231.1)}, rotate = 137.92] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da8282928641033299]
+\draw    (244.8,265.1) .. controls (211.14,287.87) and (155.92,266.54) .. (143.17,219.53) ;
+\draw [shift={(142.8,218.1)}, rotate = 75.96] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da5885541061829214]
+\draw    (124.8,171.1) .. controls (111.14,173.18) and (79.44,124.1) .. (117.62,94.01) ;
+\draw [shift={(118.8,93.1)}, rotate = 143.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (117.6,60) node [anchor=north west][inner sep=0.75pt]  [font=\normalsize] [align=left] {000};
+% Text Node
+\draw (246.6,37) node [anchor=north west][inner sep=0.75pt]  [font=\normalsize] [align=left] {001};
+% Text Node
+\draw (377.6,71) node [anchor=north west][inner sep=0.75pt]   [align=left] {010};
+% Text Node
+\draw (377.6,199) node [anchor=north west][inner sep=0.75pt]   [align=left] {110};
+% Text Node
+\draw (247.6,152) node [anchor=north west][inner sep=0.75pt]   [align=left] {101};
+% Text Node
+\draw (248.6,241) node [anchor=north west][inner sep=0.75pt]   [align=left] {100};
+% Text Node
+\draw (117.6,189) node [anchor=north west][inner sep=0.75pt]   [align=left] {011};
+% Text Node
+\draw (67.6,121) node [anchor=north west][inner sep=0.75pt]   [align=left] {FC1};
+% Text Node
+\draw (152.6,15) node [anchor=north west][inner sep=0.75pt]   [align=left] {P2};
+% Text Node
+\draw (355.6,22) node [anchor=north west][inner sep=0.75pt]   [align=left] {FC2};
+% Text Node
+\draw (190.6,69) node [anchor=north west][inner sep=0.75pt]   [align=left] {P3};
+% Text Node
+\draw (294.6,63) node [anchor=north west][inner sep=0.75pt]   [align=left] {P1};
+% Text Node
+\draw (316.6,108) node [anchor=north west][inner sep=0.75pt]   [align=left] {P3};
+% Text Node
+\draw (231.6,189) node [anchor=north west][inner sep=0.75pt]   [align=left] {FC3};
+% Text Node
+\draw (169.6,271) node [anchor=north west][inner sep=0.75pt]   [align=left] {P1};
+% Text Node
+\draw (328.6,272) node [anchor=north west][inner sep=0.75pt]   [align=left] {P2};
+% Text Node
+\draw (404.6,151) node [anchor=north west][inner sep=0.75pt]   [align=left] {FC2};
+
+
+\end{tikzpicture}\end{center}
+\midTitle{black}{Definición de estados}{}\\[5pt]
+\begin{itemize}
+    \item \textbf{Estados de Reposo (Estacionarios):} Representan la permanencia del montacargas en un piso específico.
+    \begin{itemize}
+        \item \textbf{PISO 1:} Estado inicial y de reposo en el primer nivel. Salidas: $S=00$ (Quieto), $D=1$ (Piso 1).
+        \item \textbf{PISO 2:} Estado de reposo en el segundo nivel. Salidas: $S=00$, $D=2$.
+        \item \textbf{PISO 3:} Estado de reposo en el tercer nivel. Salidas: $S=00$, $D=3$.
+    \end{itemize}
+    \item \textbf{Estados de Transición (Movimiento):} Representan el desplazamiento de la cabina entre niveles.
+    \begin{itemize}
+        \item \textbf{SUBE 2:} Movimiento ascendente hacia el piso 2. Salidas: $S=01$ (Sube), $D=$ Apagado.
+        \item \textbf{SUBE 3:} Movimiento ascendente hacia el piso 3. Salidas: $S=01$, $D=$ Apagado.
+        \item \textbf{BAJA 1:} Movimiento descendente hacia el piso 1. Salidas: $S=10$ (Baja), $D=$ Apagado.
+        \item \textbf{BAJA 2:} Movimiento descendente hacia el piso 2. Salidas: $S=10$, $D=$ Apagado.
+    \end{itemize}
+\end{itemize}
+
+% \subsubsection{Lógica de Transicionec}
+\midTitle{blue}{Lógica de transiciones}{}\\[5pt]
+El diagrama de estados se comporta de la siguiente manera:
+\begin{enumerate}
+    \item Estando en \textbf{PISO 1}: Si se activa $P2$, transita a \textit{SUBE 2}. Si se activa $P3$, transita a \textit{SUBE 3}.
+    \item Estando en \textbf{SUBE 2}: Permanece en este estado hasta que $fc2$ se activa, momento en el que transita a \textit{PISO 2}.
+    \item Estando en \textbf{PISO 2}: Si se activa $P3$, transita a \textit{SUBE 3}. Si se activa $P1$, transita a \textit{BAJA 1}.
+    \item Estando en \textbf{SUBE 3}: Permanece en este estado hasta que $fc3$ se activa, provocando la transición a \textit{PISO 3}.
+    \item Estando en \textbf{PISO 3}: Si se activa $P2$, transita a \textit{BAJA 2}. Si se activa $P1$, transita a \textit{BAJA 1}.
+    \item Estando en \textbf{BAJA 2} o \textbf{BAJA 1}: El sistema mantiene el movimiento descendente hasta que se activa el final de carrera correspondiente ($fc2$ o $fc1$), retornando al estado de reposo respectivo.
+\end{enumerate}
+
+% \subsection{Salidas del Sistema}
+\midTitle{red}{Salidas del sistema}{}\\[5pt]
+El comportamiento de las salidas en función del estado y las entradas se resume a continuación:
+\begin{itemize}
+    \item \textbf{Motor (S):} 2 bits. '00' detiene el motor, '01' activa la subida y '10' activa la bajada.
+    \item \textbf{Display (D):} 7 bits. Muestra el número del piso actual solo cuando el montacargas está detenido (en estados PISO X). Durante los estados de movimiento, el display permanece apagado para indicar tránsito.
+\end{itemize}
+
+\subsubsection{Diseño mejorado}
+\begin{center}
+\tikzset{every picture/.style={line width=0.75pt}}
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+
+% ================= ESTADOS DE REINICIO =================
+% BAJA_RESET (1011)
+\draw (15,-25) .. controls (15,-38.81) and (26.19,-50) .. (40,-50) .. controls (53.81,-50) and (65,-38.81) .. (65,-25) .. controls (65,-11.19) and (53.81,0) .. (40,0) .. controls (26.19,0) and (15,-11.19) .. (15,-25) -- cycle ;
+\draw (40,-25) node [font=\normalsize] {1011};
+
+% Flecha de entrada RESET -> 1011
+\draw (-20,-25) -- (13,-25);
+\draw [shift={(15,-25)}, rotate = 180] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (-5,-40) node [font=\small] {RESET};
+
+% ESPERA_RESET (0000)
+\draw (107,-25) .. controls (107,-38.81) and (118.19,-50) .. (132,-50) .. controls (145.81,-50) and (157,-38.81) .. (157,-25) .. controls (157,-11.19) and (145.81,0) .. (132,0) .. controls (118.19,0) and (107,-11.19) .. (107,-25) -- cycle ;
+\draw (132,-25) node [font=\normalsize] {0000};
+
+% Transición 1011 -> 0000 (FC1)
+\draw (65,-25) -- (105,-25);
+\draw [shift={(107,-25)}, rotate = 180] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (86,-38) node [font=\small] {FC1};
+
+% Transición 0000 -> 0001 (P1)
+\draw (132,0) -- (132,44);
+\draw [shift={(132,46)}, rotate = 270] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (118,22) node [font=\small] {P1};
+
+% Transición 0000 -> 0100 (P2)
+\draw (157,-25) .. controls (200,-25) and (230,-5) .. (248,20);
+\draw [shift={(249.2,21.8)}, rotate = 235] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (212,-22) node [font=\small] {P2};
+
+% Transición 0000 -> 0101 (P3)
+\draw (152,-10) .. controls (195,20) and (215,95) .. (245,141);
+\draw [shift={(246.2,142.8)}, rotate = 236] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (212,68) node [font=\small] {P3};
+
+% ================= NÚCLEO DE PISOS Y MOVIMIENTO =================
+% PISO_1 (0001)
+\draw (107,71) .. controls (107,57.19) and (118.19,46) .. (132,46) .. controls (145.81,46) and (157,57.19) .. (157,71) .. controls (157,84.81) and (145.81,96) .. (132,96) .. controls (118.19,96) and (107,84.81) .. (107,71) -- cycle ;
+% SUBE_2 (0100)
+\draw (232.5,45) .. controls (232.5,31.19) and (244.03,20) .. (258.25,20) .. controls (272.47,20) and (284,31.19) .. (284,45) .. controls (284,58.81) and (272.47,70) .. (258.25,70) .. controls (244.03,70) and (232.5,58.81) .. (232.5,45) -- cycle ;
+% PISO_2 (0010)
+\draw (366,75) .. controls (366,61.19) and (377.19,50) .. (391,50) .. controls (404.81,50) and (416,61.19) .. (416,75) .. controls (416,88.81) and (404.81,100) .. (391,100) .. controls (377.19,100) and (366,88.81) .. (366,75) -- cycle ;
+% PISO_3 (0011)
+\draw (237.6,247) .. controls (237.6,233.19) and (248.79,222) .. (262.6,222) .. controls (276.41,222) and (287.6,233.19) .. (287.6,247) .. controls (287.6,260.81) and (276.41,272) .. (262.6,272) .. controls (248.79,272) and (237.6,260.81) .. (237.6,247) -- cycle ;
+% BAJA_1 (0110)
+\draw (105.6,195) .. controls (105.6,181.19) and (116.79,170) .. (130.6,170) .. controls (144.41,170) and (155.6,181.19) .. (155.6,195) .. controls (155.6,208.81) and (144.41,220) .. (130.6,220) .. controls (116.79,220) and (105.6,208.81) .. (105.6,195) -- cycle ;
+% BAJA_2 (0111)
+\draw (363.6,208) .. controls (363.6,194.19) and (374.79,183) .. (388.6,183) .. controls (402.41,183) and (413.6,194.19) .. (413.6,208) .. controls (413.6,221.81) and (402.41,233) .. (388.6,233) .. controls (374.79,233) and (363.6,221.81) .. (363.6,208) -- cycle ;
+% SUBE_3 (0101)
+\draw (235.8,162) .. controls (235.8,148.19) and (246.99,137) .. (260.8,137) .. controls (274.61,137) and (285.8,148.19) .. (285.8,162) .. controls (285.8,175.81) and (274.61,187) .. (260.8,187) .. controls (246.99,187) and (235.8,175.81) .. (235.8,162) -- cycle ;
+
+% Transiciones originales
+\draw (154.6,63) .. controls (164.99,17.63) and (206.49,26.32) .. (230.36,41.37) ;
+\draw [shift={(231.8,42.3)}, rotate = 213.47] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (281.7,33.25) .. controls (326.52,13.01) and (354.36,19.5) .. (370.95,57.49) ;
+\draw [shift={(371.7,59.25)}, rotate = 247.35] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (367.3,82.25) .. controls (331.48,60.36) and (223.49,104.55) .. (150.3,176.41) ;
+\draw [shift={(149.2,177.5)}, rotate = 315.28] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (156,78.9) .. controls (195.6,49.2) and (183.25,114.57) .. (235.4,152.75) ;
+\draw [shift={(237,153.9)}, rotate = 215.13] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (373,90.9) .. controls (337.36,64.17) and (317.4,110.95) .. (283.05,146.82) ;
+\draw [shift={(282,147.9)}, rotate = 314.19] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (389.4,182.95) .. controls (390.29,171.12) and (420.78,147.43) .. (391.31,100.38) ;
+\draw [shift={(390.4,98.95)}, rotate = 57.14] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (237.8,175.1) .. controls (214.16,182) and (219.63,201.5) .. (247.51,225.02) ;
+\draw [shift={(248.8,226.1)}, rotate = 219.61] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (286.6,253) .. controls (322.26,286.59) and (359.85,257.11) .. (387.54,232.23) ;
+\draw [shift={(388.8,231.1)}, rotate = 137.92] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (244.8,265.1) .. controls (211.14,287.87) and (155.92,266.54) .. (143.17,219.53) ;
+\draw [shift={(142.8,218.1)}, rotate = 75.96] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+\draw (124.8,171.1) .. controls (111.14,173.18) and (79.44,124.1) .. (117.62,94.01) ;
+\draw [shift={(118.8,93.1)}, rotate = 143.13] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+
+% Etiquetas de Estados (4 bits centrados)
+\draw (132,71) node [font=\normalsize] {0001};
+\draw (258.25,45) node [font=\normalsize] {0100};
+\draw (391,75) node [font=\normalsize] {0010};
+\draw (388.6,208) node [font=\normalsize] {0111};
+\draw (260.8,162) node [font=\normalsize] {0101};
+\draw (262.6,247) node [font=\normalsize] {0011};
+\draw (130.6,195) node [font=\normalsize] {0110};
+
+% Etiquetas de Transiciones
+\draw (67.6,121) node [anchor=north west][inner sep=0.75pt] {FC1};
+\draw (162,15) node [anchor=north west][inner sep=0.75pt] {P2};
+\draw (355.6,22) node [anchor=north west][inner sep=0.75pt] {FC2};
+\draw (180,75) node [anchor=north west][inner sep=0.75pt] {P3};
+\draw (294.6,63) node [anchor=north west][inner sep=0.75pt] {P1};
+\draw (316.6,108) node [anchor=north west][inner sep=0.75pt] {P3};
+\draw (231.6,189) node [anchor=north west][inner sep=0.75pt] {FC3};
+\draw (169.6,271) node [anchor=north west][inner sep=0.75pt] {P1};
+\draw (328.6,272) node [anchor=north west][inner sep=0.75pt] {P2};
+\draw (404.6,151) node [anchor=north west][inner sep=0.75pt] {FC2};
+
+% ================= BLOQUE DE ERRORES (P40) =================
+% ERR_PUERTAS (1000)
+\draw (107,355) .. controls (107,341.19) and (118.19,330) .. (132,330) .. controls (145.81,330) and (157,341.19) .. (157,355) .. controls (157,368.81) and (145.81,380) .. (132,380) .. controls (118.19,380) and (107,368.81) .. (107,355) -- cycle ;
+\draw (132,355) node [font=\normalsize] {1000};
+\draw (132,298) -- (132,328);
+\draw [shift={(132,330)}, rotate = 270] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (132,288) node [font=\small] {P40 (1s)};
+
+% ERR_PESO (1001)
+\draw (237.6,355) .. controls (237.6,341.19) and (248.79,330) .. (262.6,330) .. controls (276.41,330) and (287.6,341.19) .. (287.6,355) .. controls (287.6,368.81) and (276.41,380) .. (262.6,380) .. controls (248.79,380) and (237.6,368.81) .. (237.6,355) -- cycle ;
+\draw (262.6,355) node [font=\normalsize] {1001};
+\draw (262.6,298) -- (262.6,328);
+\draw [shift={(262.6,330)}, rotate = 270] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (262.6,288) node [font=\small] {P40 (3s)};
+
+% ERR_MOTOR (1010)
+\draw (366,355) .. controls (366,341.19) and (377.19,330) .. (391,330) .. controls (404.81,330) and (416,341.19) .. (416,355) .. controls (416,368.81) and (404.81,380) .. (391,380) .. controls (377.19,380) and (366,368.81) .. (366,355) -- cycle ;
+\draw (391,355) node [font=\normalsize] {1010};
+\draw (391,298) -- (391,328);
+\draw [shift={(391,330)}, rotate = 270] [line width=0.75] (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29) ;
+\draw (391,288) node [font=\small] {P40 (5s)};
+
+\end{tikzpicture}
+\end{center}
+
+\sangria{} Adicionar los nuevos estados de error y el comportamiento mejorado del reinicio, provoca que los tres bits del sistema original se queden cortos, por lo que se amplía el registro a cuatro bits para los siguientes estados:
+\begin{itemize}[nosep]
+	\item\textbf{Estado de reinicio:}
+		\begin{itemize}[nosep]
+			\item ESPERA\_RESET (0000): Se ingresa al presionar P42, el sistema detiene el motor (S=00) y se queda a la espera de que se llame el montacargas en algún piso.
+			\item BAJA\_RESET (1011): regresa al piso 1 (toque fc1).
+		\end{itemize}
+	\item\textbf{Estados de reposo (estacionarios):}
+		\begin{itemize}[nosep]
+			\item PISO\_1 (0001): Motor $S=00$ $\rightarrow$ transita a $SUBE\_2$ (con $P2$) o $SUBE\_3$ (con $P3$).
+			\item PISO\_2 (0010): Motor $S=00$ $\rightarrow$ transita a $BAJA\_1$ (con $P1$) o $SUBE\_3$ (con $P3$).
+			\item PISO\_3 (0011): Motor $S=00$ $\rightarrow$ transita a $BAJA\_1$ (con $P1$) O $BAJA\_2$ (con $P2$).
+		\end{itemize}
+	\item\textbf{Estados de transición:}
+		\begin{itemize}[nosep]
+			\item SUBE\_2 (0100) / SUBE\_3 (0101): Motor $S=01$ Sube. Avanza hasta detectar $fc2$ o $fc3$.
+			\item BAJA\_1 (0110) / BAJA\_2 (0111): Motor $S=10$ baja. Avanza hasta detectar $fc1$ o $fc2$.
+		\end{itemize}
+	\item\textbf{Estados de error}(con $S=00$): 
+		\begin{itemize}[nosep]
+			\item ERR\_PUERTAS (1000): falla de 1s
+			\item ERR\_PESO (1001):	falla de 3s
+			\item ERR\_MOTOR (1010) falla de 5s.
+		\end{itemize}
+\end{itemize}
+\subsubsection{Temporizador}
+\sangria{} El contador auxiliar estará alimentado por el reloj de $250KHz$. Va fuera de la máquina de estado porque es una secuencia puramente temporal, no de avance lógico.
+\sangria{} Cuando P40 == 1, el contador debe incrementar con cada ciclo de reloj, y cuando exista el flanco de 1 a 0, el hardware evalúa el tiempo transcurrido. 
+
+\subsubsection{Manejo de 4 displays}
+\sangria{} Lo que se planteó fue hacer que los displays conmuten a una frecuencia de refresco tal que engañe al ojo, entonces las cadenas de texto solicitadas se mapean a 7 segmentos según el estado actual de la fsm:
+\begin{itemize}[nosep]
+	\item ESPERA\_RESET: muestra ''rESt''
+	\item PISO\_X: muestra ''PIS1'', ''PIS2'' o ''PIS3''
+	\item SUBE\_X: muestra ''SUbE''
+	\item BAJA\_X: muestra ''bAJA''
+	\item ERR\_X: muestra ''Err1'', ''Err2'' o ''Err3''
+\end{itemize}
+% \subsection{Descripción en verilog}
+% \begin{lstlisting}
+% module divisor(
+% 	input clk,
+% 	output reg [1:0] counter
+% );
+
+% reg [12:0] prescaler;
+% wire clk_cont;
+
+% assign clk_cont = prescaler[10];
+
+% always @(posedge clk) begin
+% 	prescaler <= prescaler + 1;
+% end
+
+% always @(posedge clk_cont) begin
+% 	counter <= counter + 1;
+% end
+
+% endmodule
+
+% module	montacargasMejorado(
+% 	input clk, reset,
+% 	input P1,P2,P3,
+% 	input fc1,fc2,fc3,
+% 	output reg [1:0] S,
+% 	output [3:0] fsmState
+% );
+
+% parameter ESPERA_RESET	= 4'b0000;
+% parameter PISO1		= 4'b0001, PISO2 = 4'b0010, PISO3 = 4'b0011;
+% parameter SUBE2		= 4'b0100, SUBE3 = 4'B0101;
+% parameter BAJA1		= 4'b0110, BAJA2 = 4'b0111;
+% parameter BAJA_RESET	= 4'b1000;
+
+% reg [3:0] state, nextstate;
+
+% assign fsmState = state;
+
+% always @(posedge clk or posedge reset) begin
+% 	if (reset)
+% 		state <= ESPERA_RESET;
+% 	else
+% 		state <= nextstate;
+% end
+
+% always @(*) begin
+% 	nextstate = state;
+% 	S = 2'b00;
+% 	case (state)
+% 		BAJA_RESET: begin
+% 			S = 2'b10;
+% 			if (fc1) begin nextstate = ESPERA_RESET; S = 2'b00; end
+% 		end
+
+% 		ESPERA_RESET: begin
+% 			if (P1)		nextstate = PISO1;
+% 			else if (P2)	begin nextstate = SUBE2; S = 2'b01; end
+% 			else if (P3)	begin nextstate = SUBE3; S = 2'b01; end
+% 		end
+
+% 		PISO1: begin
+% 			if (P2)	begin nextstate = SUBE2; S = 2'b01; end
+% 			else if (P3) begin nextstate = SUBE3; S = 2'b01; end
+% 		end
+
+% 		SUBE2: begin
+% 			S = 2'b01;
+% 			if (fc2) nextstate = PISO2;
+% 		end
+
+% 		SUBE3: begin
+% 			S = 2'b01;
+% 			if (fc3) nextstate = PISO3;
+% 		end
+
+% 		PISO2: begin
+% 			if (P1)	begin nextstate = BAJA1; S = 2'b10; end
+% 			else if (P3) begin nextstate = SUBE3; S = 2'b01; end
+% 		end
+
+% 		BAJA1: begin
+% 			S = 2'b10;
+% 			if (fc1) nextstate = PISO1;
+% 		end
+
+% 		PISO3: begin
+% 			if (P1) begin nextstate = BAJA1; S = 2'b10; end
+% 			else if (P2) begin nextstate = BAJA2; S = 2'b10; end
+% 		end
+
+% 		BAJA2: begin
+% 			S = 2'b10;
+% 			if (fc2) nextstate = PISO2;
+% 		end
+
+% 		default: nextstate = ESPERA_RESET;
+% 	endcase
+
+% end
+% endmodule
+
+% module display(
+% 	input [1:0] counter,
+% 	input [3:0] fsmState,
+% 	output reg [3:0] en,
+% 	output reg [6:0] D,
+% );
+
+% parameter ESPERA_RESET 	= 4'b0000;
+% parameter PISO1		= 4'b0001, PISO2 = 4'b0010, PISO3 = 4'b0011;
+% parameter SUBE2		= 4'b0100, SUBE3 = 4'b0101;
+% parameter BAJA1		= 4'b0110, BAJA2 = 4'b0111;
+% parameter BAJA_RESET	= 4'B1000;
+
+% parameter OFF 	= 7'b0000000;
+% parameter N1	= 7'b0110000;
+% parameter N2	= 7'b1101101;
+% parameter N3	= 7'b1111001;
+% parameter LP	= 7'b1100111;
+% parameter LI 	= 7'b0000110;
+% parameter LS 	= 7'b1011011;
+% parameter LU 	= 7'b0111110;
+% parameter LB	= 7'b0011111;
+% parameter LE 	= 7'b1001111;
+% parameter LA 	= 7'b1110111;
+% parameter LJ 	= 7'b0111100;
+% parameter LR 	= 7'b0000101;
+% parameter LT 	= 7'b0001111;
+
+% reg [6:0] c3,c2,c1,c0;
+
+% always @(*) begin
+% 	case (fsmState)
+% 	BAJA_RESET, ESPERA_RESET: begin c3 = LR; c2 = LE; c1 = LS; c0 = LT; end
+
+% 	endcase
+% end
+% \end{lstlisting}
