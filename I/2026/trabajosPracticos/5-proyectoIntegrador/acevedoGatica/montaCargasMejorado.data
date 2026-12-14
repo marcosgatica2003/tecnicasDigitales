@@ -1,0 +1,353 @@
+MODELDATA
+MODELDATA_VERSION "v1998.8"
+DESIGN "montaCargasMejorado";
+
+/* port drive, load, max capacitance and max transition in data file */
+PORTDATA
+clk: MAXTRANS(0.0);
+reset: MAXTRANS(0.0);
+P1: MAXTRANS(0.0);
+P2: MAXTRANS(0.0);
+fc3: MAXTRANS(0.0);
+fc2: MAXTRANS(0.0);
+P3: MAXTRANS(0.0);
+fc1: MAXTRANS(0.0);
+err_in: MAXTRANS(0.0);
+D<0>: MAXTRANS(0.0);
+D<1>: MAXTRANS(0.0);
+D<2>: MAXTRANS(0.0);
+D<3>: MAXTRANS(0.0);
+D<4>: MAXTRANS(0.0);
+D<5>: MAXTRANS(0.0);
+D<6>: MAXTRANS(0.0);
+an<0>: MAXTRANS(0.0);
+an<1>: MAXTRANS(0.0);
+an<2>: MAXTRANS(0.0);
+an<3>: MAXTRANS(0.0);
+S<0>: MAXTRANS(0.0);
+S<1>: MAXTRANS(0.0);
+ENDPORTDATA
+
+/* timing arc data */
+TIMINGDATA
+
+ARCDATA
+P1_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("11");
+}
+CELL_FALL(scalar) {
+  VALUES("11");
+}
+ENDARCDATA
+
+ARCDATA
+P2_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.8");
+}
+CELL_FALL(scalar) {
+  VALUES("11.8");
+}
+ENDARCDATA
+
+ARCDATA
+fc3_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.8");
+}
+CELL_FALL(scalar) {
+  VALUES("11.8");
+}
+ENDARCDATA
+
+ARCDATA
+fc2_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.8");
+}
+CELL_FALL(scalar) {
+  VALUES("11.8");
+}
+ENDARCDATA
+
+ARCDATA
+P3_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.8");
+}
+CELL_FALL(scalar) {
+  VALUES("11.8");
+}
+ENDARCDATA
+
+ARCDATA
+P1_S<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.4");
+}
+CELL_FALL(scalar) {
+  VALUES("11.4");
+}
+ENDARCDATA
+
+ARCDATA
+P2_S<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.4");
+}
+CELL_FALL(scalar) {
+  VALUES("11.4");
+}
+ENDARCDATA
+
+ARCDATA
+fc2_S<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.4");
+}
+CELL_FALL(scalar) {
+  VALUES("11.4");
+}
+ENDARCDATA
+
+ARCDATA
+fc1_S<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("11.4");
+}
+CELL_FALL(scalar) {
+  VALUES("11.4");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<2>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<3>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<4>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<5>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_D<6>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_an<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_an<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_an<2>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_an<3>_delay:
+CELL_RISE(scalar) {
+  VALUES("13.5");
+}
+CELL_FALL(scalar) {
+  VALUES("13.5");
+}
+ENDARCDATA
+
+ARCDATA
+clk_S<0>_delay:
+CELL_RISE(scalar) {
+  VALUES("15.3");
+}
+CELL_FALL(scalar) {
+  VALUES("15.3");
+}
+ENDARCDATA
+
+ARCDATA
+clk_S<1>_delay:
+CELL_RISE(scalar) {
+  VALUES("14.9");
+}
+CELL_FALL(scalar) {
+  VALUES("14.9");
+}
+ENDARCDATA
+
+ARCDATA
+P1_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+P2_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+P3_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+err_in_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("9.5");
+}
+ENDARCDATA
+
+ARCDATA
+fc1_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+fc2_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+fc3_clk_setup:
+CONSTRAINT(scalar) {
+  VALUES("10.5");
+}
+ENDARCDATA
+
+ARCDATA
+P1_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ARCDATA
+P2_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ARCDATA
+P3_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ARCDATA
+err_in_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-3");
+}
+ENDARCDATA
+
+ARCDATA
+fc1_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ARCDATA
+fc2_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ARCDATA
+fc3_clk_hold:
+CONSTRAINT(scalar) {
+  VALUES("-4");
+}
+ENDARCDATA
+
+ENDTIMINGDATA
+ENDMODELDATA

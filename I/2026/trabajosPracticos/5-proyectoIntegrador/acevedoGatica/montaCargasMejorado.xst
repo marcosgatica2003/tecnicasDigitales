@@ -1,0 +1,5 @@
+set -tmpdir "/home/xilinx/proyectos/acevedoGatica/xst/projnav.tmp"
+set -xsthdpdir "/home/xilinx/proyectos/acevedoGatica/xst"
+elaborate
+-ifn montaCargasMejorado.prj
+-ifmt mixed

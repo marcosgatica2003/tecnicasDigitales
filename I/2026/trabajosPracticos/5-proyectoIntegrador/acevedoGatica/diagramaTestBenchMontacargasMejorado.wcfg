@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="/home/xilinx/proyectos/acevedoGatica/testBenchMontacargasMejorado_isim_beh.wdb" id="1" type="auto">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="testBenchMontacargasMejorado" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <WVObjectSize size="21" />
+   <wvobject fp_name="/testBenchMontacargasMejorado/S" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">S[1:0]</obj_property>
+      <obj_property name="ObjectShortName">S[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/D" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">D[6:0]</obj_property>
+      <obj_property name="ObjectShortName">D[6:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/an" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">an[3:0]</obj_property>
+      <obj_property name="ObjectShortName">an[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/dbg_state" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">dbg_state[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dbg_state[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/dbg_err_sec" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">dbg_err_sec[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dbg_err_sec[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/dbg_tick_1s" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">dbg_tick_1s</obj_property>
+      <obj_property name="ObjectShortName">dbg_tick_1s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/dbg_faseMsg" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">dbg_faseMsg</obj_property>
+      <obj_property name="ObjectShortName">dbg_faseMsg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/dbg_char" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">dbg_char[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dbg_char[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/clk" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/reset" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/P1" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">P1</obj_property>
+      <obj_property name="ObjectShortName">P1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/P2" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">P2</obj_property>
+      <obj_property name="ObjectShortName">P2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/P3" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">P3</obj_property>
+      <obj_property name="ObjectShortName">P3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/fc1" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">fc1</obj_property>
+      <obj_property name="ObjectShortName">fc1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/fc2" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">fc2</obj_property>
+      <obj_property name="ObjectShortName">fc2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/fc3" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">fc3</obj_property>
+      <obj_property name="ObjectShortName">fc3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/err_in" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">err_in</obj_property>
+      <obj_property name="ObjectShortName">err_in</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/state_txt" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">state_txt[79:0]</obj_property>
+      <obj_property name="ObjectShortName">state_txt[79:0]</obj_property>
+      <obj_property name="Radix">ASCIIRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/char_txt" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">char_txt[7:0]</obj_property>
+      <obj_property name="ObjectShortName">char_txt[7:0]</obj_property>
+      <obj_property name="Radix">ASCIIRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/TB_PRESC_BITS" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">TB_PRESC_BITS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">TB_PRESC_BITS[31:0]</obj_property>
+      <obj_property name="Radix">ASCIIRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/testBenchMontacargasMejorado/TICK_CYCLES" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">TICK_CYCLES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">TICK_CYCLES[31:0]</obj_property>
+      <obj_property name="Radix">ASCIIRADIX</obj_property>
+   </wvobject>
+</wave_config>

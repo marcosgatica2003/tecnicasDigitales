@@ -1,0 +1,50 @@
+Pin Freeze File:  version K.39
+
+9572XL44PC XC9572XL-10-PC44
+P1 S:PIN35
+P2 S:PIN36
+P3 S:PIN37
+clk S:PIN6
+err_in S:PIN38
+fc1 S:PIN39
+fc2 S:PIN40
+fc3 S:PIN42
+reset S:PIN34
+D<0> S:PIN26
+D<1> S:PIN25
+D<2> S:PIN24
+D<3> S:PIN22
+D<4> S:PIN20
+D<5> S:PIN19
+D<6> S:PIN18
+S<0> S:PIN13
+S<1> S:PIN14
+an<0> S:PIN29
+an<1> S:PIN44
+an<2> S:PIN43
+an<3> S:PIN28
+
+
+;The remaining section of the .gyd file is for documentation purposes only.
+;It shows where your internal equations were placed in the last successful fit.
+
+PARTITION FB1_1 presc<1>
+PARTITION FB1_8 err_sync digitoSel_d<1> charActual<3> EXP6_
+		 charActual<1> EXP7_ charActual<2> EXP8_
+		 EXP9_ charActual<0> EXP10_
+PARTITION FB2_1 state_FSM_FFd7 presc<0>
+PARTITION FB2_6 state_FSM_FFd1 state_FSM_FFd9 state_FSM_FFd2 state_FSM_FFd8
+		 state_FSM_FFd10 EXP11_ state_FSM_FFd6 state_FSM_FFd5
+		 state_FSM_FFd4 an_2_OBUF state_FSM_FFd3 an_1_OBUF
+		 EXP12_
+PARTITION FB3_5 EXP13_ EXP14_ EXP15_ S_0_OBUF
+		 S_1_OBUF EXP16_ D_6_OBUF
+PARTITION FB3_14 D_5_OBUF D_4_OBUF D_2_OBUF D_3_OBUF
+		
+
+PARTITION FB4_1 presc<9> D_1_OBUF presc<8> presc<7>
+		 D_0_OBUF presc<6> presc<5> presc<4>
+		 presc<3> presc<2> an_3_OBUF faseMsg
+		 digitoSel_d<0> an_0_OBUF err_sec<3> err_sec<2>
+		 err_sec<1> err_sec<0>
+

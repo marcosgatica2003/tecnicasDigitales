@@ -1,0 +1,332 @@
+Release 10.1.03 - xst K.39 (nt64)
+Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
+--> Parameter TMPDIR set to D:/Users/LTDI/Documents/acevedoGatica/xst/projnav.tmp
+
+
+Total REAL time to Xst completion: 0.00 secs
+Total CPU time to Xst completion: 0.05 secs
+ 
+--> Parameter xsthdpdir set to D:/Users/LTDI/Documents/acevedoGatica/xst
+
+
+Total REAL time to Xst completion: 0.00 secs
+Total CPU time to Xst completion: 0.05 secs
+ 
+--> Reading design: montaCargasMejorado.prj
+
+TABLE OF CONTENTS
+  1) Synthesis Options Summary
+  2) HDL Compilation
+  3) Design Hierarchy Analysis
+  4) HDL Analysis
+  5) HDL Synthesis
+     5.1) HDL Synthesis Report
+  6) Advanced HDL Synthesis
+     6.1) Advanced HDL Synthesis Report
+  7) Low Level Synthesis
+  8) Partition Report
+  9) Final Report
+
+=========================================================================
+*                      Synthesis Options Summary                        *
+=========================================================================
+---- Source Parameters
+Input File Name                    : "montaCargasMejorado.prj"
+Input Format                       : mixed
+Ignore Synthesis Constraint File   : NO
+
+---- Target Parameters
+Output File Name                   : "montaCargasMejorado"
+Output Format                      : NGC
+Target Device                      : XC9500XL CPLDs
+
+---- Source Options
+Top Module Name                    : montaCargasMejorado
+Automatic FSM Extraction           : YES
+FSM Encoding Algorithm             : Auto
+Safe Implementation                : No
+Mux Extraction                     : YES
+Resource Sharing                   : YES
+
+---- Target Options
+Add IO Buffers                     : YES
+MACRO Preserve                     : YES
+XOR Preserve                       : YES
+Equivalent register Removal        : YES
+
+---- General Options
+Optimization Goal                  : Speed
+Optimization Effort                : 1
+Library Search Order               : montaCargasMejorado.lso
+Keep Hierarchy                     : YES
+Netlist Hierarchy                  : as_optimized
+RTL Output                         : Yes
+Hierarchy Separator                : /
+Bus Delimiter                      : <>
+Case Specifier                     : maintain
+Verilog 2001                       : YES
+
+---- Other Options
+Clock Enable                       : YES
+wysiwyg                            : NO
+
+=========================================================================
+
+
+=========================================================================
+*                          HDL Compilation                              *
+=========================================================================
+Compiling verilog file "montaCargasMejorado.v" in library work
+Module <montaCargasMejorado> compiled
+No errors in compilation
+Analysis of file <"montaCargasMejorado.prj"> succeeded.
+ 
+
+=========================================================================
+*                     Design Hierarchy Analysis                         *
+=========================================================================
+Analyzing hierarchy for module <montaCargasMejorado> in library <work> with parameters.
+	C_0 = "0000"
+	C_1 = "0001"
+	C_2 = "0010"
+	C_3 = "0011"
+	C_A = "1001"
+	C_E = "1011"
+	C_GUION = "0101"
+	C_J = "1010"
+	C_M = "1111"
+	C_P = "0100"
+	C_S = "0110"
+	C_U = "0111"
+	C_b = "1000"
+	C_o = "1101"
+	C_r = "1100"
+	C_t = "1110"
+	PRESC_BITS = "00000000000000000000000000001010"
+	baja1 = "0011"
+	baja2 = "0110"
+	err_motor = "1000"
+	err_peso = "0111"
+	err_puerta = "1001"
+	piso1 = "0000"
+	piso2 = "0010"
+	piso3 = "0100"
+	sube2 = "0001"
+	sube3 = "0101"
+
+
+=========================================================================
+*                            HDL Analysis                               *
+=========================================================================
+Analyzing top module <montaCargasMejorado>.
+	C_0 = 4'b0000
+	C_1 = 4'b0001
+	C_2 = 4'b0010
+	C_3 = 4'b0011
+	C_A = 4'b1001
+	C_E = 4'b1011
+	C_GUION = 4'b0101
+	C_J = 4'b1010
+	C_M = 4'b1111
+	C_P = 4'b0100
+	C_S = 4'b0110
+	C_U = 4'b0111
+	C_b = 4'b1000
+	C_o = 4'b1101
+	C_r = 4'b1100
+	C_t = 4'b1110
+	PRESC_BITS = 32'sb00000000000000000000000000001010
+	baja1 = 4'b0011
+	baja2 = 4'b0110
+	err_motor = 4'b1000
+	err_peso = 4'b0111
+	err_puerta = 4'b1001
+	piso1 = 4'b0000
+	piso2 = 4'b0010
+	piso3 = 4'b0100
+	sube2 = 4'b0001
+	sube3 = 4'b0101
+Module <montaCargasMejorado> is correct for synthesis.
+ 
+
+=========================================================================
+*                           HDL Synthesis                               *
+=========================================================================
+
+Performing bidirectional port resolution...
+INFO:Xst:2679 - Register <resetDisplayMsg> in unit <montaCargasMejorado> has a constant value of 0 during circuit operation. The register is replaced by logic.
+
+Synthesizing Unit <montaCargasMejorado>.
+    Related source file is "montaCargasMejorado.v".
+WARNING:Xst:646 - Signal <resetDisplayMsg> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+    Found finite state machine <FSM_0> for signal <state>.
+    -----------------------------------------------------------------------
+    | States             | 10                                             |
+    | Transitions        | 98                                             |
+    | Inputs             | 9                                              |
+    | Outputs            | 10                                             |
+    | Clock              | clk (rising_edge)                              |
+    | Reset              | reset (positive)                               |
+    | Reset type         | asynchronous                                   |
+    | Reset State        | 0011                                           |
+    | Encoding           | automatic                                      |
+    | Implementation     | automatic                                      |
+    -----------------------------------------------------------------------
+    Found 16x7-bit ROM for signal <D>.
+    Found 4x4-bit ROM for signal <an>.
+    Found 4-bit register for signal <charActual>.
+    Found 2-bit register for signal <digitoSel_d>.
+    Found 4-bit up counter for signal <err_sec>.
+    Found 1-bit register for signal <err_sync>.
+    Found 1-bit register for signal <faseMsg>.
+    Found 10-bit up counter for signal <presc>.
+    Summary:
+	inferred   1 Finite State Machine(s).
+	inferred   2 ROM(s).
+	inferred   2 Counter(s).
+	inferred   2 D-type flip-flop(s).
+Unit <montaCargasMejorado> synthesized.
+
+
+=========================================================================
+HDL Synthesis Report
+
+Macro Statistics
+# ROMs                                                 : 2
+ 16x7-bit ROM                                          : 1
+ 4x4-bit ROM                                           : 1
+# Counters                                             : 2
+ 10-bit up counter                                     : 1
+ 4-bit up counter                                      : 1
+# Registers                                            : 4
+ 1-bit register                                        : 2
+ 2-bit register                                        : 1
+ 4-bit register                                        : 1
+
+=========================================================================
+
+=========================================================================
+*                       Advanced HDL Synthesis                          *
+=========================================================================
+
+Analyzing FSM <FSM_0> for best encoding.
+Optimizing FSM <state/FSM> on signal <state[1:10]> with one-hot encoding.
+---------------------
+ State | Encoding
+---------------------
+ 0011  | 0000000001
+ 0111  | 0000000010
+ 0001  | 0000000100
+ 0101  | 0000001000
+ 0000  | 0000010000
+ 0010  | 0000100000
+ 0100  | 0001000000
+ 0110  | 0010000000
+ 1000  | 0100000000
+ 1001  | 1000000000
+---------------------
+
+=========================================================================
+Advanced HDL Synthesis Report
+
+Macro Statistics
+# ROMs                                                 : 2
+ 16x7-bit ROM                                          : 1
+ 4x4-bit ROM                                           : 1
+# Counters                                             : 2
+ 10-bit up counter                                     : 1
+ 4-bit up counter                                      : 1
+# Registers                                            : 18
+ Flip-Flops                                            : 18
+
+=========================================================================
+
+=========================================================================
+*                         Low Level Synthesis                           *
+=========================================================================
+
+Optimizing unit <montaCargasMejorado> ...
+  implementation constraint: INIT=r	 : faseMsg
+  implementation constraint: INIT=r	 : err_sync
+  implementation constraint: INIT=r	 : charActual_3
+  implementation constraint: INIT=r	 : digitoSel_d_1
+  implementation constraint: INIT=r	 : digitoSel_d_0
+  implementation constraint: INIT=r	 : charActual_0
+  implementation constraint: INIT=r	 : charActual_1
+  implementation constraint: INIT=s	 : charActual_2
+  implementation constraint: INIT=r	 : err_sec_3
+  implementation constraint: INIT=r	 : err_sec_2
+  implementation constraint: INIT=r	 : err_sec_1
+  implementation constraint: INIT=r	 : err_sec_0
+  implementation constraint: INIT=r	 : presc_9
+  implementation constraint: INIT=r	 : presc_8
+  implementation constraint: INIT=r	 : presc_7
+  implementation constraint: INIT=r	 : presc_6
+  implementation constraint: INIT=r	 : presc_5
+  implementation constraint: INIT=r	 : presc_4
+  implementation constraint: INIT=r	 : presc_3
+  implementation constraint: INIT=r	 : presc_2
+  implementation constraint: INIT=r	 : presc_1
+  implementation constraint: INIT=r	 : presc_0
+
+=========================================================================
+*                           Partition Report                             *
+=========================================================================
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+=========================================================================
+*                            Final Report                               *
+=========================================================================
+Final Results
+RTL Top Level Output File Name     : montaCargasMejorado.ngr
+Top Level Output File Name         : montaCargasMejorado
+Output Format                      : NGC
+Optimization Goal                  : Speed
+Keep Hierarchy                     : YES
+Target Technology                  : XC9500XL CPLDs
+Macro Preserve                     : YES
+XOR Preserve                       : YES
+Clock Enable                       : YES
+wysiwyg                            : NO
+
+Design Statistics
+# IOs                              : 22
+
+Cell Usage :
+# BELS                             : 371
+#      AND2                        : 118
+#      AND3                        : 11
+#      AND4                        : 2
+#      AND8                        : 3
+#      INV                         : 120
+#      OR2                         : 86
+#      OR3                         : 10
+#      OR4                         : 6
+#      XOR2                        : 15
+# FlipFlops/Latches                : 32
+#      FDC                         : 24
+#      FDCE                        : 5
+#      FDP                         : 3
+# IO Buffers                       : 22
+#      IBUF                        : 9
+#      OBUF                        : 13
+=========================================================================
+
+
+Total REAL time to Xst completion: 1.00 secs
+Total CPU time to Xst completion: 1.09 secs
+ 
+--> 
+
+Total memory usage is 217468 kilobytes
+
+Number of errors   :    0 (   0 filtered)
+Number of warnings :    1 (   0 filtered)
+Number of infos    :    1 (   0 filtered)
+

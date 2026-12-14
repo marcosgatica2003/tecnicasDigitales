@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!DOCTYPE ibis [
+<!ELEMENT ibis (part, pin+)>
+<!ELEMENT part EMPTY>
+<!ELEMENT pin EMPTY>
+<!ATTLIST part
+  arch   CDATA #REQUIRED
+  device CDATA #REQUIRED
+  spg    CDATA #REQUIRED
+  pkg    CDATA #REQUIRED>
+<!ATTLIST pin
+  nm     CDATA #REQUIRED
+  no     CDATA #REQUIRED
+  iostd  (TTL|LVTTL|LVCMOS2|NA) "NA"
+  sr     (SLOW|FAST|slow|fast) "SLOW"
+  dir    (BIDIR|bidir|INPUT|input|OUTPUT|output) "BIDIR">
+]>
+<ibis><part arch="xc9500xl" device="XC9572XL" pkg="PC44" spg="-10"/><pin dir="input" nm="clk" no="6"/><pin dir="input" nm="reset" no="34"/><pin dir="input" nm="P1" no="35"/><pin dir="input" nm="P2" no="36"/><pin dir="input" nm="fc3" no="42"/><pin dir="input" nm="fc2" no="40"/><pin dir="input" nm="P3" no="37"/><pin dir="input" nm="fc1" no="39"/><pin dir="input" nm="err_in" no="38"/><pin dir="output" nm="D&lt;0&gt;" no="26" sr="fast"/><pin dir="output" nm="D&lt;1&gt;" no="25" sr="fast"/><pin dir="output" nm="D&lt;2&gt;" no="24" sr="fast"/><pin dir="output" nm="D&lt;3&gt;" no="22" sr="fast"/><pin dir="output" nm="D&lt;4&gt;" no="20" sr="fast"/><pin dir="output" nm="D&lt;5&gt;" no="19" sr="fast"/><pin dir="output" nm="D&lt;6&gt;" no="18" sr="fast"/><pin dir="output" nm="an&lt;0&gt;" no="29" sr="fast"/><pin dir="output" nm="an&lt;1&gt;" no="44" sr="fast"/><pin dir="output" nm="an&lt;2&gt;" no="43" sr="fast"/><pin dir="output" nm="an&lt;3&gt;" no="28" sr="fast"/><pin dir="output" nm="S&lt;0&gt;" no="13" sr="fast"/><pin dir="output" nm="S&lt;1&gt;" no="14" sr="fast"/></ibis>

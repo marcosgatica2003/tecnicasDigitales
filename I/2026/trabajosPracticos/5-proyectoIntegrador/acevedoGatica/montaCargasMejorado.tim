@@ -1,0 +1,288 @@
+                           Performance Summary Report
+                           --------------------------
+
+Design:     montaCargasMejorado
+Device:     XC9572XL-10-PC44
+Speed File: Version 3.0
+Program:    Timing Report Generator:  version K.39
+Date:       Tue Dec 01 18:17:24 2026
+
+Performance Summary:
+
+Pad to Pad (tPD)                          :         11.8ns (1 macrocell levels)
+Pad 'P2' to Pad 'S<0>'                                            
+
+Clock net 'clk' path delays:
+
+Clock Pad to Output Pad (tCO)             :         15.3ns (2 macrocell levels)
+Clock Pad 'clk' to Output Pad 'S<0>'                                      (GCK)
+
+Clock to Setup (tCYC)                     :         11.4ns (1 macrocell levels)
+Clock to Q, net 'state_FSM_FFd1.Q' to DFF Setup(D) at 'charActual<0>.D'        (GCK)
+Target FF drives output net 'charActual<0>'
+
+Setup to Clock at the Pad (tSU)           :          7.5ns (0 macrocell levels)
+Data signal 'P1' to DFF D input Pin at 'state_FSM_FFd4.D'
+Clock pad 'clk'                                                           (GCK)
+
+                          Minimum Clock Period: 11.4ns
+                     Maximum Internal Clock Speed: 87.7Mhz
+                            (Limited by Cycle Time)
+
+--------------------------------------------------------------------------------
+                            Pad to Pad (tPD) (nsec)
+
+\ From      P     P     P     f     f     f
+ \          1     2     3     c     c     c
+  \                           1     2     3
+   \                                       
+    \                                      
+     \                                     
+      \                                    
+  To   \------------------------------------
+
+S<0>     11.0  11.8  11.8        11.8  11.8
+S<1>     11.4  11.4        11.4  11.4      
+
+--------------------------------------------------------------------------------
+                      Clock Pad to Output Pad (tCO) (nsec)
+
+\ From      c
+ \          l
+  \         k
+   \         
+    \        
+     \       
+      \      
+  To   \------
+
+D<0>     13.5
+D<1>     13.5
+D<2>     13.5
+D<3>     13.5
+D<4>     13.5
+D<5>     13.5
+D<6>     13.5
+S<0>     15.3
+S<1>     14.9
+an<0>    13.5
+an<1>    13.5
+an<2>    13.5
+an<3>    13.5
+
+--------------------------------------------------------------------------------
+                   Setup to Clock at Pad (tSU or tSUF) (nsec)
+
+\ From      c
+ \          l
+  \         k
+   \         
+    \        
+     \       
+      \      
+  To   \------
+
+P1        7.5
+P2        7.5
+P3        7.5
+err_in    6.5
+fc1       7.5
+fc2       7.5
+fc3       7.5
+
+--------------------------------------------------------------------------------
+                          Clock to Setup (tCYC) (nsec)
+                                  (Clock: clk)
+
+\ From                e     e     e     e     e     f     p     p     p     p
+ \                    r     r     r     r     r     a     r     r     r     r
+  \                   r     r     r     r     r     s     e     e     e     e
+   \                  _     _     _     _     _     e     s     s     s     s
+    \                 s     s     s     s     s     M     c     c     c     c
+     \                e     e     e     e     y     s     <     <     <     <
+      \               c     c     c     c     n     g     0     1     2     3
+       \              <     <     <     <     c     .     >     >     >     >
+        \             0     1     2     3     .     Q     .     .     .     .
+         \            >     >     >     >     Q           Q     Q     Q     Q
+          \           .     .     .     .                                    
+           \          Q     Q     Q     Q                                    
+            \                                                                
+             \                                                               
+              \                                                              
+               \                                                             
+                \                                                            
+  To             \------------------------------------------------------------
+
+charActual<0>.D                                  11.0        11.0  11.0      
+charActual<1>.D                                  11.0        11.0  11.0      
+charActual<2>.D                                  11.4        11.4  11.4      
+charActual<3>.D                                  11.0        11.0  11.0      
+digitoSel_d<0>.D                                             10.0            
+digitoSel_d<1>.D                                                   10.0      
+err_sec<0>.D       11.0  10.0  10.0  10.0  11.0        11.0  11.0  11.0  11.0
+err_sec<1>.D       10.0  10.0  10.0  10.0  10.0        10.0  10.0  10.0  10.0
+err_sec<2>.D       10.0  10.0  10.0        10.0        10.0  10.0  10.0  10.0
+err_sec<3>.D       10.0  10.0  10.0  10.0  10.0        10.0  10.0  10.0  10.0
+faseMsg.CE                                             10.0  10.0  10.0  10.0
+presc<1>.D                                             10.0                  
+presc<2>.D                                             10.0  10.0            
+presc<3>.D                                             10.0  10.0  10.0      
+presc<4>.D                                             10.0  10.0  10.0  10.0
+presc<5>.D                                             10.0  10.0  10.0  10.0
+presc<6>.D                                             10.0  10.0  10.0  10.0
+presc<7>.D                                             10.0  10.0  10.0  10.0
+presc<8>.D                                             10.0  10.0  10.0  10.0
+presc<9>.D                                             10.0  10.0  10.0  10.0
+state_FSM_FFd1.D   10.0  10.0  10.0  10.0                                    
+state_FSM_FFd10.D  11.0  11.0  11.0  11.0                                    
+state_FSM_FFd2.D   10.0  10.0  10.0  10.0                                    
+state_FSM_FFd3.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd4.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd5.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd6.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd7.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd8.D   11.0  11.0  11.0  11.0                                    
+state_FSM_FFd9.D   10.0  10.0  10.0  10.0                                    
+
+--------------------------------------------------------------------------------
+                          Clock to Setup (tCYC) (nsec)
+                                  (Clock: clk)
+
+\ From                p     p     p     p     p     p     s     s     s     s
+ \                    r     r     r     r     r     r     t     t     t     t
+  \                   e     e     e     e     e     e     a     a     a     a
+   \                  s     s     s     s     s     s     t     t     t     t
+    \                 c     c     c     c     c     c     e     e     e     e
+     \                <     <     <     <     <     <     _     _     _     _
+      \               4     5     6     7     8     9     F     F     F     F
+       \              >     >     >     >     >     >     S     S     S     S
+        \             .     .     .     .     .     .     M     M     M     M
+         \            Q     Q     Q     Q     Q     Q     _     _     _     _
+          \                                               F     F     F     F
+           \                                              F     F     F     F
+            \                                             d     d     d     d
+             \                                            1     1     2     3
+              \                                           .     0     .     .
+               \                                          Q     .     Q     Q
+                \                                               Q            
+  To             \------------------------------------------------------------
+
+charActual<0>.D                                        11.4  11.4  11.4  11.4
+charActual<1>.D                                        11.0  11.0  11.0  11.0
+charActual<2>.D                                        11.4  11.0  11.4  11.0
+charActual<3>.D                                        11.0  11.0  11.0  11.0
+digitoSel_d<0>.D                                                             
+digitoSel_d<1>.D                                                             
+err_sec<0>.D       11.0  11.0  11.0  11.0  11.0  11.0                        
+err_sec<1>.D       10.0  10.0  10.0  10.0  10.0  10.0                        
+err_sec<2>.D       10.0  10.0  10.0  10.0  10.0  10.0                        
+err_sec<3>.D       10.0  10.0  10.0  10.0  10.0  10.0                        
+faseMsg.CE         10.0  10.0  10.0  10.0  10.0  10.0                        
+presc<1>.D                                                                   
+presc<2>.D                                                                   
+presc<3>.D                                                                   
+presc<4>.D                                                                   
+presc<5>.D         10.0                                                      
+presc<6>.D         10.0  10.0                                                
+presc<7>.D         10.0  10.0  10.0                                          
+presc<8>.D         10.0  10.0  10.0  10.0                                    
+presc<9>.D         10.0  10.0  10.0  10.0  10.0                              
+state_FSM_FFd1.D                                       10.0        10.0      
+state_FSM_FFd10.D                                      11.0  10.0  11.0      
+state_FSM_FFd2.D                                                   10.0      
+state_FSM_FFd3.D                                       11.0        11.0  10.0
+state_FSM_FFd4.D                                       11.0        11.0      
+state_FSM_FFd5.D                                       11.0        11.0  11.0
+state_FSM_FFd6.D                                       11.0  11.0  11.0      
+state_FSM_FFd7.D                                       11.0        11.0      
+state_FSM_FFd8.D                                       11.0        11.0      
+state_FSM_FFd9.D                                       10.0        10.0      
+
+--------------------------------------------------------------------------------
+                          Clock to Setup (tCYC) (nsec)
+                                  (Clock: clk)
+
+\ From                s     s     s     s     s     s
+ \                    t     t     t     t     t     t
+  \                   a     a     a     a     a     a
+   \                  t     t     t     t     t     t
+    \                 e     e     e     e     e     e
+     \                _     _     _     _     _     _
+      \               F     F     F     F     F     F
+       \              S     S     S     S     S     S
+        \             M     M     M     M     M     M
+         \            _     _     _     _     _     _
+          \           F     F     F     F     F     F
+           \          F     F     F     F     F     F
+            \         d     d     d     d     d     d
+             \        4     5     6     7     8     9
+              \       .     .     .     .     .     .
+               \      Q     Q     Q     Q     Q     Q
+                \                                    
+  To             \------------------------------------
+
+charActual<0>.D    11.4  11.4  11.4  11.4  11.4  11.4
+charActual<1>.D    11.0  11.0        11.0  11.0  11.0
+charActual<2>.D    11.4  11.4  11.4  11.4  11.4  11.4
+charActual<3>.D                      11.0  11.0  11.0
+digitoSel_d<0>.D                                     
+digitoSel_d<1>.D                                     
+err_sec<0>.D                                         
+err_sec<1>.D                                         
+err_sec<2>.D                                         
+err_sec<3>.D                                         
+faseMsg.CE                                           
+presc<1>.D                                           
+presc<2>.D                                           
+presc<3>.D                                           
+presc<4>.D                                           
+presc<5>.D                                           
+presc<6>.D                                           
+presc<7>.D                                           
+presc<8>.D                                           
+presc<9>.D                                           
+state_FSM_FFd1.D                                     
+state_FSM_FFd10.D  10.0  10.0                    11.0
+state_FSM_FFd2.D                                 10.0
+state_FSM_FFd3.D   10.0                          11.0
+state_FSM_FFd4.D   11.0              10.0        11.0
+state_FSM_FFd5.D         10.0              11.0  11.0
+state_FSM_FFd6.D               11.0              11.0
+state_FSM_FFd7.D         11.0  11.0  11.0        11.0
+state_FSM_FFd8.D               10.0        10.0  11.0
+state_FSM_FFd9.D                                 10.0
+
+Path Type Definition: 
+
+Pad to Pad (tPD) -                        Reports pad to pad paths that start 
+                                          at input pads and end at output pads. 
+                                          Paths are not traced through 
+                                          registers. 
+
+Clock Pad to Output Pad (tCO) -           Reports paths that start at input 
+                                          pads trace through clock inputs of 
+                                          registers and end at output pads. 
+                                          Paths are not traced through PRE/CLR 
+                                          inputs of registers. 
+
+Setup to Clock at Pad (tSU or tSUF) -     Reports external setup time of data 
+                                          to clock at pad. Data path starts at 
+                                          an input pad and ends at register 
+                                          (Fast Input Register for tSUF) D/T 
+                                          input. Clock path starts at input pad 
+                                          and ends at the register clock input. 
+                                          Paths are not traced through 
+                                          registers. Pin-to-pin setup 
+                                          requirement is not reported or 
+                                          guaranteed for product-term clocks 
+                                          derived from macrocell feedback 
+                                          signals. 
+
+Clock to Setup (tCYC) -                   Register to register cycle time. 
+                                          Include source register tCO and 
+                                          destination register tSU. Note that 
+                                          when the computed Maximum Clock Speed 
+                                          is limited by tCYC it is computed 
+                                          assuming that all registers are 
+                                          rising-edge sensitive. 
+

@@ -1,0 +1,48 @@
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado
+xst -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -ifn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.xst" -ofn "D:/Users/LTDI/Documents/acevedoGatica/montaCargasMejorado.syr"
+ngdbuild -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -dd _ngo  -i -p xc9572xl-PC44-10 "montaCargasMejorado.ngc" montaCargasMejorado.ngd
+cpldfit -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -p xc9572xl-10-PC44 -ofmt vhdl -optimize speed -loc on -slew fast -init low -inputs 54 -pterms 25 -unused float -power std -terminate keeper montaCargasMejorado.ngd
+tsim -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise montaCargasMejorado montaCargasMejorado.nga
+taengine -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -intstyle ise -f montaCargasMejorado -l montaCargasMejorado.tim -e taengine.err
+hprep6 -ise "D:/Users/LTDI/Documents/acevedoGatica/acevedoGatica.ise" -s IEEE1149 -n montaCargasMejorado -i montaCargasMejorado

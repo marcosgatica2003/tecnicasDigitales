@@ -1,0 +1,1 @@
+-intstyle "ise" -incremental -lib "uni9000_ver" -lib "aim_ver" -lib "cpld_ver" -lib "xilinxcorelib_ver" -o "/home/xilinx/proyectos/acevedoGatica/testBenchMontacargasMejorado_isim_beh.exe" -prj "/home/xilinx/proyectos/acevedoGatica/testBenchMontacargasMejorado_beh.prj" "work.testBenchMontacargasMejorado" "work.glbl" 
