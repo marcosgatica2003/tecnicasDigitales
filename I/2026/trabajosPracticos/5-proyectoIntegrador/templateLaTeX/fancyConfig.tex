@@ -14,9 +14,14 @@
 \fancypagestyle{fancyIndice}{
     \fancyhf{}
 
-    \fancyfoot[R]{}
+    \fancyfoot[R]{[Acevedo M.A. - Leg. 402898]\hspace{5pt}[Gatica M.R. - Leg. 402006] [\textbf{ÍNDICE}]}
 
-    \fancyfoot[C]{}
+    \fancyfoot[C]{
+    %     \begin{tikzpicture}[remember picture, overlay]
+    %         \draw[gray!30, line width=0.4pt]
+    %             (0cm, 1cm) -- (0cm, 25cm);
+    %     \end{tikzpicture}
+    }
 
     \fancyhead[L]{
         \begin{tabular}{@{}l@{}}
@@ -27,11 +32,25 @@
             \end{tabular}
         \end{tabular}
     }
+    \fancyhead[R]{
+	
+            \begin{tabular}{@{}r@{}}
+                {\color{textoGris}Técnicas Digitales I} \\
+                {\color{textoGris}3R2}
+            \end{tabular}
+    }
 }
 \fancypagestyle{fancy}{
     \fancyhf{}
 
-    \fancyfoot[R]{[Acevedo M.A.][Gatica M.R.] [\textbf{pág.\ \thepage} de \pageref{LastPage}]}
+    \fancyhead[R]{
+	
+            \begin{tabular}{@{}r@{}}
+                {\color{textoGris}Técnicas Digitales I} \\
+                {\color{textoGris}3R2}
+            \end{tabular}
+    }
+    \fancyfoot[R]{[Acevedo M.A. - Leg. 402898]\hspace{5pt}[Gatica M.R. - Leg. 402006] [\textbf{pág.\ \thepage} de \pageref{LastPage}]}
 
     \fancyfoot[C]{
     %     \begin{tikzpicture}[remember picture, overlay]

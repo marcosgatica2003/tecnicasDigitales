@@ -279,24 +279,24 @@ El comportamiento de las salidas en función del estado y las entradas se resume
 		\end{itemize}
 	\item\textbf{Estados de error}(con $S=00$): 
 		\begin{itemize}[nosep]
-			\item ERR\_PUERTAS (1000): falla de 1s
-			\item ERR\_PESO (1001):	falla de 3s
-			\item ERR\_MOTOR (1010) falla de 5s.
+			\item ERR\_PUERTAS (1000): falla de 3s
+			\item ERR\_PESO (1001):	falla de 6s
+			\item ERR\_MOTOR (1010) falla de 9s.
 		\end{itemize}
 \end{itemize}
-\subsubsection{Temporizador}
-\sangria{} El contador auxiliar estará alimentado por el reloj de $250KHz$. Va fuera de la máquina de estado porque es una secuencia puramente temporal, no de avance lógico.
-\sangria{} Cuando P40 == 1, el contador debe incrementar con cada ciclo de reloj, y cuando exista el flanco de 1 a 0, el hardware evalúa el tiempo transcurrido. 
+% \subsubsection{Temporizador}
+% \sangria{} El contador auxiliar estará alimentado por el reloj de $250KHz$. Va fuera de la máquina de estado porque es una secuencia puramente temporal, no de avance lógico.
+% \sangria{} Cuando P40 == 1, el contador debe incrementar con cada ciclo de reloj, y cuando exista el flanco de 1 a 0, el hardware evalúa el tiempo transcurrido. 
 
-\subsubsection{Manejo de 4 displays}
-\sangria{} Lo que se planteó fue hacer que los displays conmuten a una frecuencia de refresco tal que engañe al ojo, entonces las cadenas de texto solicitadas se mapean a 7 segmentos según el estado actual de la fsm:
-\begin{itemize}[nosep]
-	\item ESPERA\_RESET: muestra ''rESt''
-	\item PISO\_X: muestra ''PIS1'', ''PIS2'' o ''PIS3''
-	\item SUBE\_X: muestra ''SUbE''
-	\item BAJA\_X: muestra ''bAJA''
-	\item ERR\_X: muestra ''Err1'', ''Err2'' o ''Err3''
-\end{itemize}
+% \subsubsection{Manejo de 4 displays}
+% \sangria{} Lo que se planteó fue hacer que los displays conmuten a una frecuencia de refresco tal que engañe al ojo, entonces las cadenas de texto solicitadas se mapean a 7 segmentos según el estado actual de la fsm:
+% \begin{itemize}[nosep]
+% 	\item ESPERA\_RESET: muestra ''rESt''
+% 	\item PISO\_X: muestra ''PIS1'', ''PIS2'' o ''PIS3''
+% 	\item SUBE\_X: muestra ''SUbE''
+% 	\item BAJA\_X: muestra ''bAJA''
+% 	\item ERR\_X: muestra ''Err1'', ''Err2'' o ''Err3''
+% \end{itemize}
 % \subsection{Descripción en verilog}
 % \begin{lstlisting}
 % module divisor(

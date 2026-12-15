@@ -8,3 +8,156 @@
 \end{minipage}\\[5pt]
 \sangria{} Estos integrados se programan mediante comunicación por puerto paralelo usando el software Xilinx ISE. En la U.T.N. F.R.C. se emplea el integrado Xilinx XC9572XL PC44, montado sobre una placa que expone las entradas y salidas útiles, junto a varios dispositivos como botones, leds, displays, relojes internos, etc.
 \imagen[Kit de desarrollo en CPLD]{14cm}{./imagenes/cpld.jpg}
+\subsection{Máquinas de estados finitos}
+
+\sangria{}Una máquina de estados finitos (FSM, por sus siglas en inglés \textit{Finite State Machine}) es un modelo utilizado para representar el comportamiento de sistemas digitales secuenciales. Su funcionamiento depende de un conjunto de estados definidos, las entradas del sistema y las condiciones que determinan las transiciones entre dichos estados.
+
+\sangria{}Una máquina de estados finitos está compuesta por los siguientes elementos:
+
+\begin{itemize}
+    \item \textbf{Estados:} representan las diferentes situaciones en las que puede encontrarse el sistema.
+    \item \textbf{Entradas:} señales externas que condicionan el comportamiento del sistema.
+    \item \textbf{Transiciones:} determinan el cambio de un estado a otro según las condiciones de entrada.
+    \item \textbf{Salidas:} señales generadas por el circuito para controlar los dispositivos externos.
+\end{itemize}
+
+\sangria{}En este trabajo se utiliza una máquina de estados finitos para controlar el funcionamiento de un montacargas de tres pisos. Los estados representan las posiciones de reposo, los movimientos ascendentes y descendentes, el reinicio del sistema y las diferentes condiciones de error.
+
+\subsection{Máquina de Mealy}
+
+\sangria{}La máquina de Mealy es un tipo de máquina de estados finitos en la cual las salidas dependen tanto del estado actual como de las entradas del sistema.
+
+\sangria{}Su comportamiento puede expresarse mediante las siguientes funciones:
+
+\[
+Q^{+}=f(Q,X)
+\]
+
+\[
+Y=g(Q,X)
+\]
+
+Donde:
+
+\begin{itemize}
+    \item $Q$: estado actual.
+    \item $Q^{+}$: próximo estado.
+    \item $X$: entradas del sistema.
+    \item $Y$: salidas del sistema.
+    \item $f$: función de transición de estados.
+    \item $g$: función de salida.
+\end{itemize}
+
+\sangria{}Esta arquitectura permite que el sistema responda a las diferentes solicitudes de movimiento y a las señales provenientes de los finales de carrera.
+
+\sangria{}En el diseño original del TP3 se implementó una máquina de Mealy con siete estados lógicos codificados mediante tres bits. Para la propuesta de mejora se amplía la codificación a cuatro bits, permitiendo incorporar nuevos estados destinados al reinicio y a la detección de errores.
+
+\midTitle{Green}{Aciertos:}{¿por qué no Moore?}
+\sangria{} Si bien una máquina de Moore ofrece salidas inherentemente sincronizadas con el reloj y libres de glitches, su adopción incrementaría la cantidad de estados necesarios al incorporar las nuevas funciones de reincio y detección de errores. La arquitectura Mealy permite implementar el control del montacargas con un menor número de estados, dejando más combinaciones sin utilizar que favorecen la minimización de términos producto en las macroceldas del CPLD. Asimismo, al depender las salidas tanto del estado actual como de las entradas, se reduce en un ciclo de reloj la latencia de respuesta frente a señales críticas como los finales de carrera o las fallas.
+
+\subsection{Codificación de estados}
+
+\sangria{}La codificación de estados consiste en asignar una combinación binaria a cada uno de los estados que componen una máquina de estados finitos.
+
+\sangria{}En el diseño original se utilizan tres bits para representar los estados, permitiendo disponer de:
+
+\[
+2^3=8 \text{ combinaciones}
+\]
+
+\sangria{}Sin embargo, al incorporar nuevas funcionalidades, como los estados de reinicio y de error, resulta necesario ampliar el registro a cuatro bits:
+
+\[
+2^4=16 \text{ combinaciones}
+\]
+
+\sangria{}Esta ampliación permite representar todos los estados requeridos por el nuevo funcionamiento del montacargas, manteniendo una codificación diferenciada para cada situación.
+
+\subsection{Contadores y temporizadores digitales (prescaler)}
+
+\sangria{}Un contador digital es un circuito secuencial que permite contabilizar los pulsos de una señal de reloj. Su valor cambia con cada pulso recibido, permitiendo determinar la cantidad de ciclos transcurridos.
+
+\sangria{}En el presente proyecto se utiliza un contador auxiliar para medir el tiempo durante el cual permanece activa la entrada P40. Esta medición permite identificar diferentes condiciones de error según la duración de la señal.
+
+
+\sangria{}El contador trabaja con una señal de reloj de frecuencia igual a 976,5 Hz ($\sim{} 1kHz$). Para hacerlo idealmente, se ha usado un prescaler.
+El presscaler es un contador de N bits que ofrece varias salidas a distintas frecuencias. Este trabajo se hizo usando un prescaler de 10 bits, por lo que el más significativo tiene:
+
+\[
+f_{salida} = \frac{f_{entrada}}{2^N} = \frac{976,5}{2^{10}} \approx 1Hz
+\]
+
+Para el contador de errores, esta frecuencia funciona muy bien e ideal, ya que solo se necesita contabilizar dichos pulsos para cada manejo de error.
+\[
+N=f\cdot t
+\]
+
+Donde:
+
+\begin{itemize}
+    \item $N$: cantidad de pulsos contabilizados.
+    \item $f$: frecuencia de la señal de reloj.
+    \item $t$: tiempo transcurrido.
+\end{itemize}
+
+\sangria{}Considerando los tiempos establecidos en el diseño mejorado, se obtienen los siguientes valores:
+
+% \begin{align*}
+%     N_{1s}&=250000 \cdot 1=250000\\
+%     N_{3s}&=250000 \cdot 3=750000\\
+%     N_{5s}&=250000 \cdot 5=1250000
+% \end{align*}
+
+\[
+	N_{3s} \approx 3  
+\]
+\[
+	N_{6s} \approx 6 
+\]
+\[
+	N_{9s} \approx 9
+\]
+\sangria{}De esta manera, el sistema puede clasificar las condiciones de error según el tiempo durante el cual permanece activa la entrada P40.
+\subsection{Displays de siete segmentos}
+
+\sangria{}Los displays de siete segmentos son dispositivos electrónicos utilizados para representar números y determinados caracteres alfanuméricos. Están compuestos por siete segmentos luminosos, identificados habitualmente mediante las letras $a$, $b$, $c$, $d$, $e$, $f$ y $g$.
+
+\sangria{}Cada segmento puede activarse o desactivarse mediante una señal digital, permitiendo formar diferentes caracteres según la combinación utilizada.
+
+\sangria{}En el kit de desarrollo utilizado se dispone de cuatro displays de siete segmentos, lo que permite representar información más detallada sobre el estado del montacargas.
+
+\sangria{}Para la propuesta de mejora se plantea utilizar los cuatro displays para mostrar los siguientes mensajes:
+
+\begin{itemize}
+    \item \textbf{rESt:} indica que el sistema se encuentra esperando una nueva solicitud después del reinicio.
+    \item \textbf{PIS1, PIS2 y PIS3:} indican el piso en el que se encuentra el montacargas.
+    \item \textbf{SUbE:} indica que el montacargas está realizando un movimiento ascendente.
+    \item \textbf{bAJA:} indica que el montacargas está realizando un movimiento descendente.
+    \item \textbf{Err1, Err2 y Err3:} identifican las diferentes condiciones de error.
+\end{itemize}
+	\sangria{} Para el código de verilog, una señal de 7 bits corresponde a cada posición:
+\begin{center}
+	\begin{minipage}{0.45\textwidth}
+		$7'b\qquad{}abcdefg$
+	\end{minipage}
+	\begin{minipage}{0.3\textwidth}
+	\imagen[Diagrama display 7 segmentos]{3cm}{./imagenes/displaySieteSegmentos.png}
+	\end{minipage}
+\end{center}
+\subsection{Multiplexación de displays}
+
+\sangria{} El CPLD que dispone la facultad está diseñado con el criterio de que todos los displays de 7 segmentos comparten el mismo bus de datos, y en código Verilog se encienden los deseados. Para introducir diferentes letras, números, etc; se prende un display, se dibuja y luego se apaga para dar paso al display siguiente. Esta técnica se denomina multiplexación.
+
+\sangria{}El sistema activa un display por vez, enviando la combinación de segmentos correspondiente a cada carácter. Este proceso se repite continuamente a una frecuencia suficientemente elevada para que el ojo humano perciba los cuatro displays encendidos simultáneamente.
+
+\sangria{}En este proyecto se utiliza este principio para representar los mensajes correspondientes a los estados de funcionamiento del montacargas, aprovechando la totalidad de los displays disponibles en el kit.
+\imagen[Ejemplo con ''rEST'' de ''reset'']{10cm}{./imagenes/rESt.jpeg}
+\subsection{Lenguaje de descripción de hardware Verilog}
+
+\sangria{}Verilog es un lenguaje de descripción de hardware (HDL, \textit{Hardware Description Language}) utilizado para modelar e implementar circuitos digitales.
+
+\sangria{}A diferencia de los lenguajes de programación convencionales, permite describir el comportamiento y la estructura de los circuitos electrónicos, especificando las relaciones entre entradas, salidas, registros y señales internas.
+
+\sangria{}En el presente trabajo se utiliza Verilog para desarrollar la lógica de control del montacargas, implementar la máquina de estados finitos, definir las condiciones de transición y controlar los dispositivos de salida.
+
+\sangria{}Una vez desarrollado el código, este puede ser sintetizado mediante las herramientas de diseño correspondientes y posteriormente programado en el CPLD, permitiendo implementar físicamente el circuito digital.
